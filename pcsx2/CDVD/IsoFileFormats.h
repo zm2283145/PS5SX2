@@ -5,6 +5,7 @@
 
 #include "CDVD/CDVD.h"
 #include "CDVD/ThreadedFileReader.h"
+#include "CDVD/XdeltaOverlay.h"
 #include <memory>
 #include <string>
 #include <vector>
@@ -33,6 +34,7 @@ class InputIsoFile final
 protected:
 	std::string m_filename;
 	std::unique_ptr<ThreadedFileReader> m_reader;
+	std::shared_ptr<const XdeltaOverlay> m_overlay;
 
 	u32 m_current_lsn;
 

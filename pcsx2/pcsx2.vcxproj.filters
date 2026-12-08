@@ -761,6 +761,9 @@
     <ClCompile Include="CDVD\ThreadedFileReader.cpp">
       <Filter>System\ISO</Filter>
     </ClCompile>
+    <ClCompile Include="CDVD\XdeltaOverlay.cpp">
+      <Filter>System\ISO</Filter>
+    </ClCompile>
     <ClCompile Include="CDVD\CsoFileReader.cpp">
       <Filter>System\ISO</Filter>
     </ClCompile>
@@ -1677,6 +1680,9 @@
       <Filter>System\Ps2\Debug</Filter>
     </ClInclude>
     <ClInclude Include="CDVD\ThreadedFileReader.h">
+      <Filter>System\ISO</Filter>
+    </ClInclude>
+    <ClInclude Include="CDVD\XdeltaOverlay.h">
       <Filter>System\ISO</Filter>
     </ClInclude>
     <ClInclude Include="CDVD\ChdFileReader.h">

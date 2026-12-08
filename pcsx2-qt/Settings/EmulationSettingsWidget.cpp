@@ -73,12 +73,15 @@ EmulationSettingsWidget::EmulationSettingsWidget(SettingsWindow* settings_dialog
 		// Disable cheats, use the cheats panel instead
 		m_ui.systemSettingsLayout->removeWidget(m_ui.cheats);
 		m_ui.cheats->hide();
+		m_ui.systemSettingsLayout->removeWidget(m_ui.xdeltaPatches);
+		m_ui.xdeltaPatches->hide();
 	}
 	else
 	{
 		m_ui.rtcGroup->hide();
 
 		SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.cheats, "EmuCore", "EnableCheats", false);
+		SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.xdeltaPatches, "EmuCore", "EnableXdeltaPatches", true);
 
 		// Allow for FastCDVD for per-game settings only
 		m_ui.systemSettingsLayout->removeWidget(m_ui.fastCDVD);
@@ -130,6 +133,8 @@ EmulationSettingsWidget::EmulationSettingsWidget(SettingsWindow* settings_dialog
 		   "have long wake times, but significantly increases boot times."));
 	dialog()->registerWidgetHelp(m_ui.cheats, tr("Enable Cheats"), tr("Unchecked"),
 		tr("Automatically loads and applies cheats on game start."));
+	dialog()->registerWidgetHelp(m_ui.xdeltaPatches, tr("Enable XDelta Disc Patches"), tr("Checked"),
+		tr("Automatically applies sidecar .xdelta/.vcdiff patches to disc images in memory when a game is started."));
 	dialog()->registerWidgetHelp(m_ui.hostFilesystem, tr("Enable Host Filesystem"), tr("Unchecked"),
 		tr("Allows games and homebrew to access files / folders directly on the host computer."));
 

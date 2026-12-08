@@ -221,6 +221,7 @@ set(pcsx2CDVDSources
 	CDVD/CsoFileReader.cpp
 	CDVD/GzippedFileReader.cpp
 	CDVD/ThreadedFileReader.cpp
+	CDVD/XdeltaOverlay.cpp
 	)
 
 # CDVD headers
@@ -236,6 +237,7 @@ set(pcsx2CDVDHeaders
 	CDVD/FlatFileReader.h
 	CDVD/GzippedFileReader.h
 	CDVD/ThreadedFileReader.h
+	CDVD/XdeltaOverlay.h
 	CDVD/IsoFileFormats.h
 	CDVD/IsoHasher.h
 	CDVD/IsoReader.h
@@ -1141,6 +1143,7 @@ target_link_libraries(PCSX2_FLAGS INTERFACE
 	imgui
 	fmt::fmt
 	libchdr
+	xdelta3
 	libzip::zip
 	cpuinfo
 	cubeb

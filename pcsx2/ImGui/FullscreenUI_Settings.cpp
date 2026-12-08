@@ -2618,6 +2618,12 @@ void FullscreenUI::DrawEmulationSettingsPage()
 
 	DrawToggleSetting(bsi, FSUI_ICONSTR(ICON_FA_COMPACT_DISC, "Enable CDVD Precaching"), FSUI_CSTR("Loads the disc image into RAM before starting the virtual machine."),
 		"EmuCore", "CdvdPrecache", false);
+	if (!IsEditingGameSettings(bsi))
+	{
+		DrawToggleSetting(bsi, FSUI_ICONSTR(ICON_FA_COMPACT_DISC, "Enable XDelta Disc Patches"),
+			FSUI_CSTR("Automatically applies sidecar .xdelta/.vcdiff patches to disc images in memory at load time."),
+			"EmuCore", "EnableXdeltaPatches", true);
+	}
 
 	if (IsEditingGameSettings(bsi))
 	{

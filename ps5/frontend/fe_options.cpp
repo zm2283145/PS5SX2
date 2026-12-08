@@ -553,6 +553,10 @@ const std::vector<OptionGroup>& OptionGroups()
 					"Off: the PS2's own start-up first, the towers and the PlayStation 2 logo, as on a PS2 (a few games want it). On "
 					"goes straight to the game.",
 					true),
+				Toggle("EmuCore/EnableXdeltaPatches", "XDelta disc patches", "true", "XDelta %",
+					"Applies a sidecar .xdelta or .vcdiff patch in memory when the disc opens: beside the game image (<game>.xdelta or "
+					"<stem>.xdelta) or in /data/PCSX2/patches. The disc file on disk stays untouched. Takes effect when the game starts.",
+					true),
 			}},
 		{"On screen",
 			{

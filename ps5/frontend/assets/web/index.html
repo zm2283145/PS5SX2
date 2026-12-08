@@ -478,6 +478,8 @@ const GROUPS = [
     // 2026-10-08 (AI-assisted; testers asked for the full boot): PCSX2's fast boot (EmuCore/EnableFastBoot), read when the game starts.
     { key: "EmuCore/EnableFastBoot", label: "Fast boot", type: "toggle", def: "true", restart: true, later: "fast boot", short: "Fast boot %",
       hint: "Off: the PS2's own start-up first, the towers and the PlayStation 2 logo, as on a PS2 (a few games want it). On goes straight to the game." },
+    { key: "EmuCore/EnableXdeltaPatches", label: "XDelta disc patches", type: "toggle", def: "true", restart: true, later: "XDelta disc patches", short: "XDelta %",
+      hint: "Applies a sidecar .xdelta or .vcdiff patch in memory when the disc opens: beside the game image (<game>.xdelta or <stem>.xdelta) or in /data/PCSX2/patches. The disc file on disk stays untouched. Takes effect when the game starts." },
   ]},
   // vk-285-113: the box in the top right corner and its frame-rate graph (main-boot.cpp orbis_ps5opts_from, GSRenderer.cpp).
   { title: "On screen", items: [

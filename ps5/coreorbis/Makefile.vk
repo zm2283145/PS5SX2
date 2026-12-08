@@ -208,7 +208,8 @@ CDVD_SRCS := $(PCSX2)/pcsx2/CDVD/BlockdumpFileReader.cpp \
   $(PCSX2)/pcsx2/CDVD/IsoHasher.cpp \
   $(PCSX2)/pcsx2/CDVD/IsoReader.cpp \
   $(PCSX2)/pcsx2/CDVD/OutputIsoFile.cpp \
-  $(PCSX2)/pcsx2/CDVD/ThreadedFileReader.cpp
+  $(PCSX2)/pcsx2/CDVD/ThreadedFileReader.cpp \
+  $(PCSX2)/pcsx2/CDVD/XdeltaOverlay.cpp
 
 RECORD_SRCS := $(PCSX2)/pcsx2/Recording/InputRecording.cpp \
   $(PCSX2)/pcsx2/Recording/InputRecordingControls.cpp \
@@ -299,6 +300,11 @@ C_SRCS := $(C_SRCS) $(CHD_CSRCS)
 LZ4_CSRCS := $(PS5_THIRD)/lz4/lz4.c
 CSO_INCLUDES := -I$(PS5_THIRD)/lz4
 C_SRCS := $(C_SRCS) $(LZ4_CSRCS)
+
+# VCDIFF/xdelta3 decoder for in-memory sidecar disc patches (.xdelta / .vcdiff).
+XDELTA3_CSRCS := $(PCSX2)/3rdparty/xdelta3/src/pcsx2_xdelta3.c
+XDELTA3_INCLUDES := -I$(PCSX2)/3rdparty/xdelta3/include -I$(PCSX2)/3rdparty/xdelta3/src
+C_SRCS := $(C_SRCS) $(XDELTA3_CSRCS)
 
 # b176 (swordpdf: "we forgot to add the new texture packs links"): the .7z HD texture packs (192 of the community's Google Drive packs) are read by
 # frontend/fe_sevenzip.c with the LZMA SDK already in 3rdparty/lzma (public domain): the 7z container, its CRC, LZMA2, and the filter files 7zDec.c
@@ -500,6 +506,8 @@ $(patsubst $(PCSX2)/%.c,$(OBJDIR)/%.o,$(CHD_CSRCS)): CFLAGS += $(CHD_INCLUDES) -
 $(patsubst $(PCSX2)/%.c,$(OBJDIR)/%.o,$(SZ7_CSRCS)): CFLAGS += $(SZ7_INCLUDES) -DZ7_ST -w
 $(OBJDIR)/pcsx2/CDVD/ChdFileReader.o $(OBJDIR)/frontend/fe_games.o: CXXFLAGS += -I$(PCSX2)/3rdparty/libchdr/include
 $(OBJDIR)/pcsx2/CDVD/CsoFileReader.o $(OBJDIR)/frontend/fe_games.o: CXXFLAGS += $(CSO_INCLUDES)
+$(patsubst $(PCSX2)/%.c,$(OBJDIR)/%.o,$(XDELTA3_CSRCS)): CFLAGS += $(XDELTA3_INCLUDES) -w
+$(OBJDIR)/pcsx2/CDVD/XdeltaOverlay.o: CXXFLAGS += -I$(PCSX2)/3rdparty/xdelta3/include
 # vk-285-113: the settings page's server thread runs fe_web.cpp's handlers and fe_games.cpp's scans; a 64 KB array in
 # one of them ended the app the first time the page opened. Warn about any frame over 12 KB in them (vk-285-114: and in
 # fe_settings.cpp, the page's file code the options sheet shares).
